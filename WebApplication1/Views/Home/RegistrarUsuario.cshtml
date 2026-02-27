@@ -1,0 +1,168 @@
+﻿@{
+    ViewData["Title"] = "Crear usuario";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear usuario</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+   @*  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script> *@
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="~/css/login.css" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</head>
+<body>
+
+      
+
+    <div class="login-containerCuenta">
+        <div class="login-header">
+            <h1> Crear nuevo usuario</h1>
+           
+        </div>
+        <div class="card-body border border-primary">
+            @* <h3 class="card-title" style="text-align:center;">Crear nuevo usuario</h3> *@
+            <form  id="login-form">
+                 <div class="form-group">
+                   
+                    <input type="text" class="form-control" id="nombre" placeholder="Ingrese nombre" required>
+                    
+                </div>
+                <div class="form-group">
+                   
+                    <input type="text" class="form-control" id="apellido" placeholder="Ingrese apellidos" required>
+                    
+                </div>
+                 <div class="form-group">
+                   
+                    <input type="number"  class="form-control" id="dni" placeholder="Ingrese dni"  required>
+                    
+                </div>
+                <div class="form-group">
+                    
+                    <input type="email" class="form-control" id="email" placeholder="Ingrese correo" required>
+                    
+                </div>
+                <div class="form-group">
+                    
+                    <input type="password" class="form-control" id="pwd" placeholder="Ingrese contraseña" required>
+                   
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"  >Registrar</button>               
+                
+               
+            </form>
+          
+
+
+        </div>
+    </div>
+    <script>
+       
+        $(document).ready(function(){
+            let viewBag = {};
+            $("#btnCerrar").click(function(e)
+            {
+                e.preventDefault();
+                
+                var valor =viewBag["Registro"];
+                if (valor==true){
+                     document.getElementById("nombre").value = "";
+                     document.getElementById("apellido").value = "";
+                     document.getElementById("nombre").value = "";
+                     document.getElementById("dni").value = "";
+                     document.getElementById("pwd").value = "";
+                    window.location.href = "IniciarSesion";
+                    
+                }
+            });
+            $("#login-form").submit(function(e){
+                e.preventDefault();
+                var nombre = $("#nombre").val();
+                var apellido = $("#apellido").val();
+                var dni = $("#dni").val();
+                var email = $("#email").val();
+                var password = btoa(unescape(encodeURIComponent($("#pwd").val())));
+                var formData = {
+                    'Nombre':nombre,
+                    'Apellidos':apellido,
+                    'Dni':dni,
+                    'Correo': email,
+                    'Clave': password
+                };
+ 
+                $.ajax(
+                    {type:'POST',url:'/Home/GetRegistrarUsuario', data:formData, 
+                    success:function(data)
+                    {
+                        try {
+                           var parsedJson = JSON.parse(data);
+                           if (parsedJson.status=="400"){
+                               if (data.includes("One or more")){
+                                   var positionI = data.indexOf("[");
+                                   var posi2 =data.lastIndexOf("]");
+                                   var subtext =data.substring(positionI+2, posi2-1);
+                                   Swal.fire({
+                                      title: "Crear cuenta",
+                                      text:subtext ,
+                                      icon: "error"
+                                    });
+                                     
+                               }
+                               else{
+                                   Swal.fire({
+                                      title: "Crear cuenta",
+                                      text:parsedJson.statusMessage ,
+                                      icon: "error"
+                                    });
+                                     
+                               }
+                              
+                                 
+                           }
+                           if(parsedJson.status=="OK"){
+                               if (parsedJson.data>0){
+                                    
+                                    Swal.fire({
+                                      title: "Crear cuenta",
+                                      text: "Se registró correctamente, ponganse en contacto con el administrador para que se le de acceso a la pagina",
+                                      icon: "success",
+                                      confirmButtonText: "!Entendido!"
+                                    }).then((result) => {
+                                      if (result.isConfirmed) {
+                                         document.getElementById("nombre").value = "";
+                                         document.getElementById("apellido").value = "";
+                                         document.getElementById("nombre").value = "";
+                                         document.getElementById("dni").value = "";
+                                         document.getElementById("pwd").value = "";
+                                        window.location.href = "IniciarSesion";
+                                      }
+                                    });
+                                     
+                               }
+                               
+                           }
+                       }
+                       catch (error) {
+                           Swal.fire({
+                                  title: "Crear cuenta",
+                                  text: "Error en el servicio",
+                                  icon: "error"
+                                });
+                             
+                        }
+                    }
+                }
+                );
+            });
+
+        });
+    </script>
+</body>
+</html>

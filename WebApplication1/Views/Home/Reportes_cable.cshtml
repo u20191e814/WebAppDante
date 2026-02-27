@@ -1,0 +1,216 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<head   >
+    @* <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> *@
+    <link href="~/css/reportes.css" rel="stylesheet" />
+    <script src="~/js/jsreportes.js"  ></script>
+
+</head>
+<body>
+    <header >
+        <h2>Información general</h2>
+    </header>
+    
+
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-header">
+                <div>
+                    <div class="metric-title">Total de clientes</div>
+                    <div class="metric-value" id="reportTotalClientes">0</div>
+
+                </div>
+                <div class="metric-icon">
+                    <i class="fa-solid fa-people-roof"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-header">
+                <div>
+                    <div class="metric-title">Total de servicios</div>
+                    <div class="metric-value" id="reportTotalServicios">0</div>
+
+                </div>
+                <div class="metric-icon">
+                    <i class="fa-solid fa-wifi"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="metric-card" style="background-color:#B5FA93">
+            <div class="metric-header">
+                <div>
+                    <div class="metric-title">Servicios activo</div>
+                    <div class="metric-value" id="reportCantSerAct">0</div>
+                    <div style="color:black">
+                        Total S/. <span id="reportMontoSerAct">0</span>
+                    </div>
+                </div>
+                <div class="metric-icon">
+                    <i class="fa-regular fa-circle-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="metric-card" style="background-color:#EDDB74">
+            <div class="metric-header">
+                <div>
+                    <div class="metric-title">Servicios suspendido</div>
+                    <div class="metric-value" id="reportCantSerSusp">0</div>
+                    <div style="color:black">
+                        Total S/. <span id="reportMontoSerSusp">0</span>
+                    </div>
+                </div>
+                <div class="metric-icon">
+                    <i class="fa-solid fa-circle-pause"></i>
+                </div>
+            </div>
+        </div>
+        <div class="metric-card" style="background-color: #EB8F8F;">
+            <div class="metric-header">
+                <div>
+                    <div class="metric-title">Servicios cortado</div>
+                    <div class="metric-value" id="reportCantSerCort">0</div>
+                    <div style="color:black">
+                        Total S/. <span id="reportMontoSerCort">0</span>
+                    </div>
+                </div>
+                <div class="metric-icon">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">Distribución de servicios</h3>
+                 
+            </div>
+            <div class="chart-container">
+                <canvas id="ChartDistribServicios"></canvas>
+                <div class="center-text">
+                    <div class="total-value" id="totalValue">0</div>
+                    <div class="total-label">Total</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">Distribución de servicio por estado </h3>
+            </div>
+            
+            <div class="chart-container">
+                <canvas   id="ChartDistribServEstado"></canvas>
+            </div>
+        </div>
+    </div>
+    <h3 class="chart-title">Reporte de cobros</h3>
+    <div class="card-contenidoLinear">
+         
+        <div class="form-group" style="width:20%" >
+            <label style="color:white" for="fechareporteCobro">Fecha</label>
+            <input type="date" id="fechareporteCobro">                
+            
+        </div>
+        <div class="form-group"  style="width:25%; ">
+            <label style="color:white" for="periodocobro">Periodo</label>
+            <div class="select-container">
+                <select id="periodocobro">
+                    <option value="1">Diario</option>
+                    <option value="2">Semanal</option>
+                    <option value="3">Mensual</option>
+
+                </select>
+            </div>
+            
+        </div>
+        <div class="form-group" style="width:25%; ">
+            <label style="color:white" for="usuariocobro">Usuario</label>
+            <div class="select-container">
+                <select id="usuariocobro">
+                    
+
+                </select>
+            </div>
+
+        </div>
+        <div style="width:30%">
+            <button class="button2" onclick="BuscarReporteCobros()">
+                Buscar
+            </button>
+        </div >
+        
+
+    </div>
+    <div class="stats-gridReport" style="padding-top:10px;">
+        <div class="stat-cardReport">
+            <div class="stat-valueReport" id="totalCobrosReportes">0</div>
+            <div class="stat-labelReport">Total de Cobros</div>
+        </div>
+        <div class="stat-cardReport">
+            <div class="stat-valueReport">S/ <span id="montocobradoreportes">0</span></div>
+            <div class="stat-labelReport">Monto Total</div>
+        </div>
+        <div class="stat-cardReport">
+            <div class="stat-valueReport"><span id="cantidadcobradorreportes">0</span></div>
+            <div class="stat-labelReport">Cobradores</div>
+        </div>
+        <div class="stat-cardReport">
+            <div class="stat-valueReport">S/ <span id="montocobradoreportesfiltro">0</span></div>
+            <div class="stat-labelReport">Monto total filtrado</div>
+        </div>
+    </div>
+
+    <div class="chart-container" style="height:400px">
+        <canvas id="ChartReporteCobros"></canvas>
+
+    </div>
+
+
+    <h3 style=" padding-top:10px; margin-bottom: 15px; color: #2c3e50;">📋 Detalle de Datos</h3>
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="filtrarTablaDetallesCobro" onkeyup="KeyUpfiltrarTablaDetallesCobro()" placeholder="Ingrese texto a filtrar ...">
+
+    </div>
+
+   @*  <div class="metrics-grid">
+       
+        
+    </div> *@
+    <div class="table-container" style="padding-top:10px">
+
+        <table class="desing-table" id="tablaDetalleReporteCobros">
+            <thead>
+                <tr>
+                    <th scope="col">Nro</th>
+                    <th scope="col">Fecha de cobro</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Servicio</th>
+                    <th scope="col">Ubicacion</th>
+                    <th scope="col">Monto</th>
+                    <th scope="col">Mes</th>
+                    <th scope="col">Año</th>
+                    <th scope="col">Nro recibo</th>
+                    <th scope="col">Tipo de pago</th>
+                    <th scope="col">Cobrado por</th>
+                    <th scope="col">Aprobado por</th>
+
+                </tr>
+            </thead>
+            <tbody id="tablaDetalleReporteCobros_body">
+            </tbody>
+        </table>
+    </div>
+</body>

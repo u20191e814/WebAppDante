@@ -1,0 +1,518 @@
+﻿
+<body>
+    <div class="modal" id="modalNuevoAnio">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Nuevo año</h5>
+                <button type="button" onclick="cerrarModal('modalNuevoAnio')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="NuevaAnio_form">
+
+                    <div class="form-group">
+                        <label for="Nombre_AnioNew">Año</label>
+                        <input type="number" class="form-control" id="Nombre_AnioNew" placeholder="Ingrese año" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="EstadoNew">Estado</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox-input" id="EstadoNew">
+                            <span class="custom-checkbox"></span>
+                            <span class="checkbox-label">Habilitar el año </span>
+                        </label>
+                    </div>
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalModificarAnio">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Editar año</h5>
+                <button type="button" onclick="cerrarModal('modalModificarAnio')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="EditarAnio_form">
+                    <input type="hidden" id="idAnioUpdate">
+                    <div class="form-group">
+                        <label for="Nombre_AnioUpd">Año</label>
+                        <input type="number" class="form-control" id="Nombre_AnioUpd" placeholder="Ingrese año" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="EstadoAnioUpd">Estado</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox-input" id="EstadoAnioUpd">
+                            <span class="custom-checkbox"></span>
+                            <span class="checkbox-label">Habilitar el año </span>
+                        </label>
+                    </div>
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="modal" id="modalNuevaRegion">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Nueva region</h5>
+                <button type="button" onclick="cerrarModal('modalNuevaRegion')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+             
+            <div class="modal-body">
+                <form id="NuevaRegion_form">
+
+                    <div class="form-group">
+                        <label for="Nombre_regionNew">Departamento</label>
+                        <input type="text" class="form-control" id="Nombre_regionNew" placeholder="Ingrese nombre del departamento" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalEditarRegion">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Editar region</h5>
+                <button type="button" onclick="cerrarModal('modalEditarRegion')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="EditarRegion_form">
+                    <input type="hidden" id="idRegionUpdate">
+                    <div class="form-group">
+                        <label for="Nombre_regionUpdate">Departamento</label>
+                        <input type="text" class="form-control" id="Nombre_regionUpdate" placeholder="Ingrese nombre" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalProvincias">
+        <div class="modal-contentMedium">
+            <input type="hidden" id="idRegionForProvince">
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Provincias</h5>
+                <button type="button" onclick="cerrarModal('modalProvincias')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+             <div class="modal-body">
+                <div class="form-group">
+                    <button  class="button1 button1-edit" onclick="abrirModal('modalNuevaProvincia')">
+                        <i class="fa-solid fa-plus"></i>
+                        Nueva provincia
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="desing-table" id="tablaProvincias">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col" width="200px">Acciones</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProvincias_body">
+                        </tbody>
+                    </table>
+                </div>
+
+             </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="modal" id="modalNuevaProvincia">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Nueva provincia</h5>
+                <button type="button" onclick="cerrarModal('modalNuevaProvincia')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+             
+            <div class="modal-body">
+                <form id="NuevaProvincia_form">
+
+                    <div class="form-group">
+                        <label for="Nombre_ProvinciaNew">Provincia</label>
+                        <input type="text" class="form-control" id="Nombre_ProvinciaNew" placeholder="Ingrese nombre de la provincia" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalEditarProvincia">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Editar provincia</h5>
+                <button type="button" onclick="cerrarModal('modalEditarProvincia')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="EditarProvincia_form">
+                    <input type="hidden" id="idProvinciaUpdate">
+                    <div class="form-group">
+                        <label for="Nombre_provinciaUpdate">Provincia</label>
+                        <input type="text" class="form-control" id="Nombre_provinciaUpdate" placeholder="Ingrese nombre" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="modal" id="modalDistritos">
+        <div class="modal-contentMedium">
+            <input type="hidden" id="idProvinceForDistrict">
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Distritos</h5>
+                <button type="button" onclick="cerrarModal('modalDistritos')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <button class="button1 button1-edit" onclick="abrirModal('modalNuevoDistrito')">
+                        <i class="fa-solid fa-plus"></i>
+                        Nuevo distrito
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="desing-table" id="tablaDistritos">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col" width="200px">Acciones</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDistritos_body">
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="modal" id="modalNuevoDistrito">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Nuevo distrito</h5>
+                <button type="button" onclick="cerrarModal('modalNuevoDistrito')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="NuevoDistrito_form">
+
+                    <div class="form-group">
+                        <label for="Nombre_DistritoNew">Distrito</label>
+                        <input type="text" class="form-control" id="Nombre_DistritoNew" placeholder="Ingrese nombre del distrito" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalEditarDistrito">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Editar distrito</h5>
+                <button type="button" onclick="cerrarModal('modalEditarDistrito')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="EditarDistrito_form">
+                    <input type="hidden" id="idDistritoUpdate">
+                    <div class="form-group">
+                        <label for="Nombre_DistritoUpdate">Distrito</label>
+                        <input type="text" class="form-control" id="Nombre_DistritoUpdate" placeholder="Ingrese nombre" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="modal" id="modalComunidades">
+        <div class="modal-contentMedium">
+            <input type="hidden" id="idDistrictForComunidad">
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Comunidad</h5>
+                <button type="button" onclick="cerrarModal('modalComunidades')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <button class="button1 button1-edit" onclick="abrirModal('modalNuevaComunidad')">
+                        <i class="fa-solid fa-plus"></i>
+                        Nueva comunidad
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="desing-table" id="tablaComunidades">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col" width="200px">Acciones</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody id="tablaComunidades_body">
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="modal" id="modalNuevaComunidad">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Nueva comunidad</h5>
+                <button type="button" onclick="cerrarModal('modalNuevaComunidad')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="NuevaComunidad_form">
+
+                    <div class="form-group">
+                        <label for="Nombre_ComunidadNew">Comunidad</label>
+                        <input type="text" class="form-control" id="Nombre_ComunidadNew" placeholder="Ingrese nombre de la comunidad" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalEditarComunidad">
+        <div class="modal-content">
+
+            <div class="modal-header login-header">
+                <h5 class="modal-title text-info">Editar comunidad</h5>
+                <button type="button" onclick="cerrarModal('modalEditarComunidad')" class=" button1 button1-delete" data-dismiss="modal" title="Cerrar">&times;</button>
+
+            </div>
+
+            <div class="modal-body">
+                <form id="EditarComunidad_form">
+                    <input type="hidden" id="idComunidadUpdate">
+                    <div class="form-group">
+                        <label for="Nombre_ComunidadUpdate">Comunidad</label>
+                        <input type="text" class="form-control" id="Nombre_ComunidadUpdate" placeholder="Ingrese nombre" required>
+                    </div>
+
+
+                    <div class="footer-modalSave">
+                        <button type="submit" class="button1 button1-edit">
+                            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <label>Departamento</label>
+            <div class="contenido-right">
+                <button class="button1 button1-edit" onclick="abrirModal('modalNuevaRegion')">
+                    <i class="fa-solid fa-plus"></i>
+                    Nuevo
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="desing-table" id="tablaRegionGestion">
+                    <thead>
+                        <tr>
+                            <th scope="col">Departamento</th>
+                            <th scope="col" width="200px">Acciones</th>
+
+                        </tr>
+                    </thead>
+                    <tbody id="tablaRegionGestion_body">
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        <div class="metric-card">
+            <label>Años</label>
+
+            <div class="contenido-right">
+                <button class="button1 button1-edit" onclick="abrirModal('modalNuevoAnio')">
+                    <i class="fa-solid fa-plus"></i>
+                    Nuevo
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="desing-table" id="tablaAniosGestion">
+                    <thead>
+                        <tr>
+                            <th scope="col">Año</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" width="150px">Acciones</th>
+
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAniosGestion_body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+</body>

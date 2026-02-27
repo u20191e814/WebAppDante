@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<form id="ModificarInstalacion_form">
+    <div class="form-group">
+        <label for="servicioUpdInstall">Servicio que solicita</label>
+        <select id="servicioUpdInstall">
+            <option value="Internet">Internet</option>
+            <option value="Cable">Cable</option>
+            <option value="Duo">Duo</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="tecnicosUpdInstalacion">Asignar al técnico</label>
+        <div class="select-containerFull">
+            <select id="tecnicosUpdInstalacion">
+            </select>
+        </div>
+        
+    </div>
+    <div class="form-group">
+        <input type="text" class="form-control" id="Nombre_completoUpdInstall" placeholder="Ingrese nombre completo" required>
+    </div>
+    <div class="form-group">
+        <input type="number" class="form-control" id="telefonoUpdInstall" placeholder="Ingrese teléfono" maxlength="9" required>
+    </div>
+    <div class="form-group">
+        <textarea class="form-control" id="infoadicionalUpdInstall" rows="2" placeholder="Ingrese información adicional" required></textarea>
+
+    </div>
+    <div class="form-group">
+        <textarea class="form-control" id="commentsUpdInstall" rows="2" placeholder="Ingrese comentarios"></textarea>
+
+    </div>
+    <div class="form-group">
+        <textarea class="form-control" id="materialsUpdInstall" rows="2" placeholder="Ingrese materiales"></textarea>
+
+    </div>
+    <div class="form-group">
+        <label for="estadoUpdInstall">Estado de instalación</label>
+        <div class="select-containerFull">
+            <select id="estadoUpdInstall">
+                <option value="Pendiente" class="text-danger">Pendiente</option>
+                <option value="En proceso" class="text-warning">En proceso</option>
+                <option value="Finalizado" class="text-success">Finalizado</option>
+            </select>
+        </div>
+        
+    </div>
+    <div class="footer-modalSave">
+        <button type="submit" class="button1 button1-edit">
+            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+        </button>
+
+        
+    </div>
+
+
+
+
+</form>
+

@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<form id="ModificarInstalacionTec_form">
+    <div class="form-group">
+        <label for="servicioUpdInstallTec">Servicio que solicita</label>
+        <div class="select-containerFull">
+            <select id="servicioUpdInstallTec">
+                <option value="Internet">Internet</option>
+                <option value="Cable">Cable</option>
+                <option value="Duo">Duo</option>
+            </select>
+        </div>
+       
+    </div>
+     
+    <div class="form-group">
+        <input type="text" class="form-control" id="Nombre_completoUpdInstallTec" placeholder="Ingrese nombre completo" required>
+    </div>
+    <div class="form-group">
+        <input type="number" class="form-control" id="telefonoUpdInstallTec" placeholder="Ingrese teléfono" maxlength="9" required>
+    </div>
+    <div class="form-group">
+        <textarea class="form-control" id="infoadicionalUpdInstallTec" rows="2" placeholder="Ingrese información adicional" required></textarea>
+
+    </div>
+    <div class="form-group">
+        <textarea class="form-control" id="commentsUpdInstallTec" rows="2" placeholder="Ingrese comentarios" required></textarea>
+
+    </div>
+    <div class="form-group">
+        <textarea class="form-control" id="materialsUpdInstallTec" rows="2" placeholder="Ingrese materiales"></textarea>
+
+    </div>
+    
+    <div class="footer-modalSave">
+        <button type="submit" class="button1 button1-edit" onsubmit="udpdateInstallsTec()">
+            <i class="fa-solid fa-floppy-disk"> </i> Guardar
+        </button>
+    </div>
+
+
+
+
+</form>

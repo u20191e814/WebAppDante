@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<head>
+    <script src="~/js/jspagospendientes.js"></script>
+</head>
+<body>
+    <div class="card-contenidoLinear">
+        <div class="col">
+        </div>
+        <div class="col">
+            <button class="button1 button1-edit  " onclick="getPagosPendientesSearch()">
+                <i class="fa-solid fa-arrow-rotate-right"></i>
+                Buscar nuevos pagos pendientes
+            </button>
+        </div>
+
+    </div>
+
+    <div class="table-container" style="margin-top:10px">
+        <table class="desing-table" id="tablaPagosPendientes">
+            <thead>
+                <tr>
+                    <th scope="col">Nro</th>
+                    <th scope="col">Fecha de pago</th> 
+                    <th scope="col">Cliente</th>                   
+                    <th scope="col">Ubicacion</th>
+                    <th scope="col">Direccion</th>
+                    <th scope="col">Detalles</th>
+                    <th scope="col">Monto</th>
+                    <th scope="col">Nro de recibo</th>
+                    <th scope="col">Acciones</th>
+
+                </tr>
+            </thead>
+            <tbody id="tablaPagosPendientes_body">
+            </tbody>
+        </table>
+    </div>
+</body>
